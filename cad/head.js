@@ -1,4 +1,4 @@
-// All geometry of the sanding head. Used by the page, by cad/build.mjs and through it by the simulation and video.
+// All geometry of the sanding head. Used by cad/build.mjs, which writes the files for the page, simulation and video.
 // Units mm. Shaft axis = Z, z = 0 is the top of the handle.
 export const DEFAULTS = {
   // Shaft: measured from mirabatek's printed copy, which holds real click-on heads (makerworld.com/en/models/507884).
@@ -49,15 +49,6 @@ export function flatPad(M, p) {  // the OneBlade idea moved over unchanged, for 
   const { Manifold } = M, len = 22, r = 6;
   return Manifold.cylinder(len, r, r, 64).add(Manifold.cube([6, 9, len]).translate([-3, -9, 0]))
     .add(Manifold.cube([14, 2.5, len]).translate([-7, -11, 0])).translate([0, 0, p.zb]).subtract(socket(M, { ...p, zt: 99 }, p.zb));
-}
-export function gauge(M) {       // rows 1-3: round holes 2.6 to 3.8 (diameter). rows 4-6: slots 1.8 to 3.0 (across the flats). 0.1 steps
-  const { Manifold } = M; let b = Manifold.cube([44, 56, 3]);
-  b = b.subtract(Manifold.cube([8, 8, 9]).rotate([0, 0, 45]).translate([0, -6.5, -2]));
-  for (let i = 0; i < 13; i++) {
-    const x = 8 + 7 * (i % 5), y = 8 + 8 * Math.floor(i / 5), r = (2.6 + i * 0.1) / 2, w = 1.8 + i * 0.1;
-    b = b.subtract(Manifold.cylinder(9, r, r, 48).translate([x, y, -2])).subtract(Manifold.cube([4.6, w, 9]).translate([x - 2.3, y + 25 - w / 2, -2]));
-  }
-  return b;
 }
 export function stl(man) {
   const m = man.getMesh(), n = m.numTri, buf = new ArrayBuffer(84 + 50 * n), v = new DataView(buf); v.setUint32(80, n, true);

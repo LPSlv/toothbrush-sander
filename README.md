@@ -7,7 +7,7 @@ Page, video and build steps: https://lpslv.github.io/toothbrush-sander/
 
 One printed part pushes onto the metal shaft: no glue, no old brush head. The default size comes from
 [mirabatek's printed copy of the shaft](https://makerworld.com/en/models/507884-philips-sonicare-handle) (dimensions only) and has
-not been checked against a metal shaft. The page builds an STL for other sizes. An earlier
+not been checked against a metal shaft. To change it, use the build command below. An earlier
 [Philips and Oral-B sander mod](https://makerworld.com/en/models/2313121-philips-oral-b-electric-toothbrush-sander-mod) also uses a round drum.
 
 A Sonicare shaft twists about its own axis (about 11° in total, near 260 Hz). A flat pad beside the shaft rocks onto
