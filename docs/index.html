@@ -10,36 +10,40 @@ main{max-width:980px;margin:auto;padding:40px 16px 64px}h1{font-size:clamp(2rem,
 .top{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:40px;align-items:center}video{width:100%;border-radius:12px;display:block}
 @media(max-width:720px){.top{grid-template-columns:minmax(0,1fr)}}
 a{color:var(--link)}.get a{display:inline-block;margin:0 16px 8px 0;font-weight:600}.s{color:var(--ink2)}
-.t{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}li{margin:6px 0}form{border:1px solid var(--line);border-radius:12px;padding:4px 18px 8px;margin:20px 0}form h2{margin:14px 0 6px;font-size:1.25rem}label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin:10px 0}input{font:inherit;width:5.5em;padding:6px 8px;border:1px solid var(--ink2);border-radius:6px;background:var(--bg);color:var(--ink)}button{font:inherit;font-weight:600;padding:9px 14px;margin:0 6px 8px 0;border:1px solid var(--link);border-radius:8px;background:var(--bg);color:var(--link);cursor:pointer}form button:first-child{background:#1b64be;border-color:#1b64be;color:#fff}#m:empty{display:none}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}li{margin:6px 0}form{border:1px solid var(--line);border-radius:12px;padding:4px 18px 8px;margin:20px 0}form h2{margin:14px 0 6px;font-size:1.25rem}label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin:10px 0}input[type=checkbox]{width:auto;margin:0 6px 0 0}input:not([type=checkbox]){font:inherit;width:5.5em;padding:6px 8px;border:1px solid var(--ink2);border-radius:6px;background:var(--bg);color:var(--ink)}button{font:inherit;font-weight:600;padding:9px 14px;margin:0 6px 8px 0;border:1px solid var(--link);border-radius:8px;background:var(--bg);color:var(--link);cursor:pointer}form button:first-child{background:#1b64be;border-color:#1b64be;color:#fff}#m:empty{display:none}
 </style><main>
 <div class="top"><video src="toothbrush-sander.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
 <div><h1>Can a toothbrush sand 3D prints?</h1>
 <p>In simulation, yes, for light finishing. This is a one-piece printed sanding head that pushes straight onto the metal shaft of a Philips Sonicare. No glue and no old brush head. <strong>It has not been printed or tested on a real toothbrush yet.</strong></p>
 <form id="f"><h2>Get your STL</h2>
-<p>Pull off the brush head, dry the shaft and measure it with calipers. The numbers filled in are placeholders, because Philips does not publish them.</p>
-<label>Shaft diameter <span><input name="d" type="number" step="0.05" value="4.0" inputmode="decimal"> mm</span></label>
-<label>Thickness across the flat <span><input name="af" type="number" step="0.05" value="3.4" inputmode="decimal"> mm</span></label>
-<label>Exposed shaft length <span><input name="len" type="number" step="0.5" value="18" inputmode="decimal"> mm</span></label>
+<p>The numbers filled in come from <a href="https://makerworld.com/en/models/507884-philips-sonicare-handle">mirabatek's printed copy of the shaft</a>, which holds click-on brush heads such as the C3. They have not been checked against a metal shaft, so measure yours if you can.</p>
+<label>Shaft diameter <span><input name="d" type="number" step="0.05" value="3.0" inputmode="decimal"> mm</span></label>
+<label>Thickness across the flats <span><input name="af" type="number" step="0.05" value="2.2" inputmode="decimal"> mm</span></label>
+<label>Shaft height above the handle <span><input name="len" type="number" step="0.5" value="22" inputmode="decimal"> mm</span></label>
+<label><span><input type="checkbox" name="tipcut" checked> The last 8 mm is cut deeper on one side</span></label>
 <p class="b"><button>Download sanding head</button> <button type="button" id="t">Download paper template</button></p><p id="m" role="status"></p></form>
-<p class="s">No calipers? Print the <a href="shaft_gauge.stl" download>shaft gauge</a>. Its round holes run from 3.0 mm (cut corner) to 6.0 mm and its slots from 2.4 to 5.4 mm, in 0.25 mm steps.</p>
+<p class="s">No calipers? Print the <a href="shaft_gauge.stl" download>shaft gauge</a>. Its round holes run from 2.6 mm (cut corner) to 3.8 mm and its slots from 1.8 to 3.0 mm, in 0.1 mm steps.</p>
 </div></div>
 <h2>Built for the way it moves</h2>
 <p>A Sonicare shaft twists back and forth about its own long axis, roughly 11° in total, about 260 times a second.</p>
 <ul><li><strong>Round and centred.</strong> A flat pad beside the shaft rocks onto its edges. A cone centred on the shaft only slides.</li>
 <li><strong>10° taper.</strong> Two measured Sonicare handles taper at about 10°. The cone matches that, so it can lie flat on your print while the handle stays clear. A handle with a wider, blunter shoulder may still touch, so work near an edge with those. Pressing also pushes the head onto the shaft.</li>
-<li><strong>Weight tuned to the handle.</strong> The handle only swings fully near its resonance. The head is shaped to have about the same rotational inertia as our estimate for an original brush head (144 against 155 g·mm²).</li></ul>
+<li><strong>Weight tuned to the handle.</strong> The handle only swings fully near its resonance. The head is shaped to have about the same rotational inertia as our estimate for an original brush head (141 against 155 g·mm²).</li></ul>
 <div class="t"><table><tr><th>Head</th><th>Time touching the print<br><span class="s">1 N push, strong motor</span></th><th>Push that stalls it<br><span class="s">weak to strong motor</span></th></tr>
-<tr><td>Flat pad</td><td>54%</td><td>about 0.4 to 3 N</td></tr><tr><td>Printed cone</td><td>100%</td><td>about 0.8 to 5 N</td></tr><tr><td>Tip disc</td><td>100%</td><td>about 1.7 to 10 N</td></tr></table></div>
+<tr><td>Flat pad</td><td>49%</td><td>about 0.4 to 3.5 N</td></tr><tr><td>Printed cone</td><td>100%</td><td>about 0.8 to 5 N</td></tr><tr><td>Tip disc</td><td>100%</td><td>about 1.7 to 10 N</td></tr></table></div>
 <p>1 N is about 100 g of push. The range is wide because Philips does not publish the motor's torque. It is the biggest unknown here.</p>
 <h2>Make one</h2>
 <ol><li>Print the head solid, wide end down, without supports. PETG handles the heat better than PLA.</li>
-<li>Push it onto the shaft, flat side to flat side. Three small ribs in the hole crush to take up the play. If it is loose, take 0.1 mm off the diameter and print again.</li>
+<li>Push it onto the shaft the right way round: looking at the tip with the paper slot at 3 o'clock, the cut side of the shaft faces 12 o'clock. Thin ribs in the hole crush to grip the flats. <strong>It must not rock at all.</strong> The shaft only swings ±5.5°, and a hole that prints 0.3 mm too thick would let the head rock just as far and barely sand. If it rocks, take 0.1 mm off the thickness and print again.</li>
 <li>Print the paper template at 100% scale and cut the shape from sandpaper. Start with P400.</li>
 <li>Fix the paper with thin double-sided tape, tuck both ends into the slot, and stick the round piece on the tip.</li>
 <li>Press lightly and keep moving. If the buzz dies, you are pushing too hard. Prints soften with heat, so sand in short bursts.</li></ol>
 <p><strong>Safety:</strong> wear a dust mask and eye protection. Do not use the handle for brushing again without cleaning it well. This may void its warranty.</p>
+<h2>Earlier work</h2>
+<p>This is not the first Sonicare sander. This <a href="https://makerworld.com/en/models/2313121-philips-oral-b-electric-toothbrush-sander-mod">Philips and Oral-B sander mod</a> on MakerWorld also uses a round drum, and its photos show it mounted. Its designer says it works better on Oral-B than on Philips, and that a tight fit can take a few prints.</p>
 <h2>Where the numbers come from</h2>
-<ul><li>262.5 Hz: laser measurement, <a href="https://pubmed.ncbi.nlm.nih.gov/15575438/">Lea et al. 2004</a></li>
+<ul><li>Shaft shape: measured from <a href="https://makerworld.com/en/models/507884-philips-sonicare-handle">Philips Sonicare Handle</a> by mirabatek. Dimensions only, none of its files are used here</li>
+<li>262.5 Hz: laser measurement, <a href="https://pubmed.ncbi.nlm.nih.gov/15575438/">Lea et al. 2004</a></li>
 <li>11° swing: <a href="https://patents.google.com/patent/US7067945B2/en">US7067945B2</a></li>
 <li>256.5 Hz resonance, 259 Hz drive: <a href="https://patents.google.com/patent/EP1696818B1/en">EP1696818B1</a></li>
 <li>Resonance sharpness (Q) 25 in air, about 4 loaded: <a href="https://patents.google.com/patent/US5189751A/en">US5189751A</a></li>
@@ -50,10 +54,10 @@ a{color:var(--link)}.get a{display:inline-block;margin:0 16px 8px 0;font-weight:
 <script type="module">
 import Module from "./manifold.js"; import { DEFAULTS, check, coneHead, stl, template } from "./head.js";
 const f = document.getElementById("f"), m = document.getElementById("m"); let M;
-const read = () => { const p = { ...DEFAULTS }; for (const k of ["d", "af", "len"]) p[k] = parseFloat(f.elements[k].value); return p; };
+const read = () => { const p = { ...DEFAULTS }; for (const k of ["d", "af", "len"]) p[k] = parseFloat(f.elements[k].value); p.tipcut = f.elements.tipcut.checked ? 1 : 0; return p; };
 const save = (data, type, name) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
 f.noValidate = true;
 f.onsubmit = async e => { e.preventDefault(); const p = read(), bad = check(p); if (bad) { m.textContent = bad; return; }
-  m.textContent = "Building..."; try { if (!M) { M = await Module(); M.setup(); } save(stl(coneHead(M, p)), "model/stl", `sanding_head_${p.d}x${p.af}x${p.len}.stl`); m.textContent = `Done: head for a ${p.d} mm shaft, ${p.af} mm across the flat.`; } catch (x) { m.textContent = "Could not build the head: " + x.message; } };
+  m.textContent = "Building..."; try { if (!M) { M = await Module(); M.setup(); } save(stl(coneHead(M, p)), "model/stl", `sanding_head_${p.d}x${p.af}x${p.len}.stl`); m.textContent = `Done: head for a ${p.d} mm shaft, ${p.af} mm across the flats.`; } catch (x) { m.textContent = "Could not build the head: " + x.message; } };
 document.getElementById("t").onclick = () => save(template(DEFAULTS), "image/svg+xml", "paper_template.svg");
 </script></html>

@@ -5,4 +5,5 @@ out/*
 !out/results.json
 !out/check_*.txt
 !out/opt_*.txt
+!out/check_fit.txt
 __pycache__/

@@ -62,13 +62,15 @@ def stl(name, m, parent):
 
 TILT = math.radians(10); RC = lambda z: 10.3 - z * math.tan(TILT)
 def handle(outer, inner):
-    # steel shaft with a flat. Its size here is illustrative: no published dimension exists
-    a0 = [math.radians(135 + 270 * i / 40 + 0) for i in range(41)]
-    ring = [(2 * math.cos(a), 2 * math.sin(a)) for a in a0]; v = [(x / 10, y / 10, z / 10) for z in (-3, 18) for x, y in ring]; n = len(ring)
-    me = bpy.data.meshes.new("s"); me.from_pydata(v, [], [(i, (i + 1) % n, (i + 1) % n + n, i + n) for i in range(n)] + [tuple(range(n, 2 * n))])
-    o = bpy.data.objects.new("s", me); C.objects.link(o); put(o, STEEL, inner, smooth=False)
-    lathe([(2.6, .3), (4, .1), (9.0, 0), (9.5, -.6), (13.2, -21.6), (14, -40), (14.2, -110), (13, -190), (10, -196), (0, -196)], WHITE, outer)
-    lathe([(2.0, .2), (3.4, .5), (3.6, .1)], GREY, outer)
+    # steel shaft, sizes from mirabatek's copy: 3.0 wide, 2.2 over the flats, last 8 mm cut to 1.7, 22 tall
+    def bar(front, z0, z1):
+        ring = [(x, max(-1.1, min(front, y))) for x, y in ((1.5 * math.cos(a), 1.5 * math.sin(a)) for a in (2 * math.pi * i / 72 for i in range(72)))]
+        v = [(x / 10, y / 10, z / 10) for z in (z0, z1) for x, y in ring]; n = len(ring); me = bpy.data.meshes.new("s")
+        me.from_pydata(v, [], [(i, (i + 1) % n, (i + 1) % n + n, i + n) for i in range(n)] + [tuple(range(n))[::-1], tuple(range(n, 2 * n))])
+        o = bpy.data.objects.new("s", me); C.objects.link(o); put(o, STEEL, inner, smooth=False)
+    bar(1.1, -3, 14); bar(.6, 14, 22)
+    lathe([(1.6, .3), (4, .1), (9.0, 0), (9.5, -.6), (13.2, -21.6), (14, -40), (14.2, -110), (13, -190), (10, -196), (0, -196)], WHITE, outer)
+    lathe([(1.5, .3), (3.0, .6), (3.4, .1)], GREY, outer)
     lathe([(13.3, -21.5), (13.55, -22), (13.4, -22.5)], GREY, outer)
     b = lathe([(0, 1.4), (4.6, 1.2), (5.2, 0)], GREY, outer); b.location = (0, 1.36, -6.5); b.rotation_euler = (-math.pi / 2, 0, 0)
 def paper(inner):
@@ -136,7 +138,7 @@ else:
     def show(o, f, on): o.hide_render = not on; o.keyframe_insert("hide_render", frame=f)
     for f in range(LEN):
         a = ease((f - 6) / 14) * (1 - ease((f - 40) / 8))
-        for sx, o in zip((-1, 1), jaws): key(o, "location", f, (sx * (2.65 + 12 * (1 - a)) / 10, 0, 1.0)); show(o, f, 4 < f < 48)
+        for sx, o in zip((-1, 1), jaws): key(o, "location", f, (sx * (2.15 + 12 * (1 - a)) / 10, 0, 1.0)); show(o, f, 4 < f < 48)
         g = max(0, min(1, (f - 50) / 48)); zt = 5 + 20.05 * g
         key(grow, "location", f, (0, 0, (zt - 20) / 10)); show(h0, f, f > 50)
         an = f * 1.9; rr = (RC(zt) - .6) / 10; key(noz, "location", f, (rr * math.cos(an), rr * math.sin(an), zt / 10)); show(noz, f, 50 < f < 99)

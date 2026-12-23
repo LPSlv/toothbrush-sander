@@ -55,14 +55,14 @@ def chart(i):
 def build(i):
     im = shot("build", i); text(im, 130, "All printed", 104, w=800)
     ImageDraw.Draw(im).rounded_rectangle((50, 1520, W - 50, 1650), 28, fill=BG)
-    st = [(0, "1. Measure the metal shaft"), (50, "2. Print the head in one piece"), (104, "3. Push it on. No glue."), (127, "4. Stick on P400 sandpaper"), (158, "Buzz.")]
+    st = [(0, "1. Check the metal shaft size"), (50, "2. Print the head in one piece"), (104, "3. Push it on. No glue."), (127, "4. Stick on P400 sandpaper"), (158, "Buzz.")]
     f0, s = [t for t in st if i >= t[0]][-1]; text(im, 1552, s, 56, a=ease((i - f0) / 8)); return im
 def end(i):
     im = Image.new("RGB", (W, H), BG); text(im, 470, "Would it work?", 104, w=800)
     text(im, 640, "For light finishing,\nthe simulation says yes.", 64, a=ease((i - 8) / 10), w=600)
-    text(im, 860, "Not printed or tested yet.\nBe the first?", 52, INK2, ease((i - 22) / 10), 500)
+    text(im, 860, "This design has not been\nprinted or tested yet.", 52, INK2, ease((i - 22) / 10), 500)
     text(im, 1130, "Files + simulation", 52, a=ease((i - 34) / 10)); text(im, 1210, URL, 50, a=ease((i - 34) / 10), w=700)
-    text(im, 1510, "Inspired by @Co_ben_'s OneBlade sander\nUnofficial. Not affiliated with Philips.", 36, INK2, 1, 500); return im
+    text(im, 1510, "Inspired by @Co_ben_'s OneBlade sander\nShaft size from mirabatek's model\nUnofficial. Not affiliated with Philips.", 36, INK2, 1, 500); return im
 seq = [(hook, 96), (flat, 165), (rnd, 135), (chart, 120), (build, 190), (end, 105)]
 idx = [(fn, i) for fn, n in seq for i in range(n)]
 def frame(k): fn, i = idx[k]; return fn(i)

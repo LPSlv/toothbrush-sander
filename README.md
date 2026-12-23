@@ -5,15 +5,18 @@ A 3D-printed sanding head for a Philips Sonicare, designed around the way it mov
 
 Page, video and build steps: https://lpslv.github.io/toothbrush-sander/
 
-One printed part pushes onto the metal shaft: no glue, no old brush head. The page builds an STL from your own shaft
-measurements, because Philips does not publish the size.
+One printed part pushes onto the metal shaft: no glue, no old brush head. The default size comes from
+[mirabatek's printed copy of the shaft](https://makerworld.com/en/models/507884-philips-sonicare-handle) (dimensions only) and has
+not been checked against a metal shaft. The page builds an STL for other sizes. An earlier
+[Philips and Oral-B sander mod](https://makerworld.com/en/models/2313121-philips-oral-b-electric-toothbrush-sander-mod) also uses a round drum.
 
 A Sonicare shaft twists about its own axis (about 11° in total, near 260 Hz). A flat pad beside the shaft rocks onto
 its edges, so this head is a cone centred on the shaft. Its 10° taper clears the handle, and its inertia is close to the
 estimated inertia of an original brush head, to keep the handle near resonance.
 
-    npm install && node cad/build.mjs --d 4 --af 3.4 --len 18   # your shaft: diameter, across the flat, length
+    npm install && node cad/build.mjs --d 3 --af 2.2 --len 22   # shaft: diameter, across the flats, height
     pip install -r requirements.txt
+    python cad/check_fit.py              # shaft fit and grip
     python sim/simulate.py               # results table, out/results.json
     python sim/optimise.py 155           # shape sweep for one stock-head inertia (g mm2)
     python sim/checks.py formula         # also: step, assume, stall

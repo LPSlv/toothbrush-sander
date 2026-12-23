@@ -1,0 +1,11 @@
+head watertight True | collar 8.4 x 7 mm overlap 0.0
+as measured            shaft  121.0 mm3, overlap with head 1.37 mm3
+no flat at the back    shaft  133.3 mm3, overlap with head 3.04 mm3
+no tip cut             shaft  130.8 mm3, overlap with head 9.34 mm3
+4.0 mm, too big        shaft  276.3 mm3, overlap with head 75.03 mm3
+hole 0.00 mm too thick: head rocks +-0.04 deg before it carries the strongest drive (33.5 N mm); the shaft swings +-5.5
+hole 0.10 mm too thick: head rocks +-0.04 deg before it carries the strongest drive (33.5 N mm); the shaft swings +-5.5
+hole 0.15 mm too thick: head rocks +-0.07 deg before it carries the strongest drive (33.5 N mm); the shaft swings +-5.5
+hole 0.20 mm too thick: head rocks +-1.93 deg before it carries the strongest drive (33.5 N mm); the shaft swings +-5.5
+hole 0.30 mm too thick: head rocks +-5.65 deg before it carries the strongest drive (33.5 N mm); the shaft swings +-5.5
+ribs grip from z = 11.0 to 22.0 mm
