@@ -1,0 +1,6 @@
+.venv/
+ref/
+out/*
+!out/results.json
+!out/check_*.txt
+__pycache__/

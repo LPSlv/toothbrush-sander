@@ -1,0 +1,32 @@
+{
+ "round_head": {
+  "watertight": true,
+  "mass_g": 3.111,
+  "J_shaft_gmm2": 87.0,
+  "size": [
+   13.97,
+   14.0,
+   20.0
+  ]
+ },
+ "flat_pad": {
+  "watertight": true,
+  "mass_g": 2.709,
+  "J_shaft_gmm2": 151.3,
+  "size": [
+   14.0,
+   15.75,
+   22.0
+  ]
+ },
+ "neck_gauge": {
+  "watertight": true,
+  "mass_g": 8.934,
+  "J_shaft_gmm2": 15326.8,
+  "size": [
+   62.0,
+   38.0,
+   4.0
+  ]
+ }
+}

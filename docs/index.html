@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toothbrush sander</title>
+<meta name="description" content="A 3D-printed sanding head for a Philips Sonicare toothbrush, designed around the way it moves.">
+<meta property="og:title" content="Can a toothbrush sand 3D prints?"><meta property="og:description" content="A sanding head for a Sonicare, simulated. Files included."><meta property="og:image" content="https://lpslv.github.io/toothbrush-sander/poster.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#191919;--ink2:#5c5c5c;--line:#ddd;--link:#1b64be}
+@media(prefers-color-scheme:dark){:root{--bg:#10151d;--ink:#efefef;--ink2:#a9b0bb;--line:#38404c;--link:#6aabf1}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:40px 16px 64px}h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;margin:0 0 16px}h2{margin:44px 0 10px}
+.top{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:40px;align-items:center}video{width:100%;border-radius:12px;display:block}
+@media(max-width:720px){.top{grid-template-columns:minmax(0,1fr)}}
+a{color:var(--link)}.get a{display:inline-block;margin:0 16px 8px 0;font-weight:600}.s{color:var(--ink2)}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}li{margin:6px 0}
+</style><main>
+<div class="top"><video src="toothbrush-sander.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+<div><h1>Can a toothbrush sand 3D prints?</h1>
+<p>In simulation, yes, for light finishing, as long as the head is round. This is a printed sanding head for a Philips Sonicare. <strong>It has not been printed or tested on a real toothbrush yet.</strong></p>
+<p class="get"><a href="round_head.stl" download>Sanding head (STL)</a><a href="round_head.step" download>Sanding head (STEP)</a><a href="neck_gauge.stl" download>Neck size gauge (STL)</a><a href="https://github.com/LPSlv/toothbrush-sander">Source and simulation</a></p>
+<p class="s">Inspired by <a href="https://x.com/Co_ben_/status/2135665953463738393">@Co_ben_'s OneBlade sander</a>.</p></div></div>
+<h2>Why not a flat pad?</h2>
+<p>A Sonicare shaft twists back and forth about its own long axis, roughly 11° in total, about 260 times a second. A flat pad beside the shaft rocks onto its edges. A drum centred on the shaft only slides, and so does a flat disc on its tip.</p>
+<div class="t"><table><tr><th>Head</th><th>Time touching the print<br><span class="s">1 N push, strong motor</span></th><th>Push that stalls it<br><span class="s">weak to strong motor</span></th></tr>
+<tr><td>Flat pad</td><td>47%</td><td>about 0.5 to 3.5 N</td></tr><tr><td>Round barrel</td><td>100%</td><td>about 0.9 to 5 N</td></tr><tr><td>Tip disc</td><td>100%</td><td>about 1.4 to 8 N</td></tr></table></div>
+<p>1 N is about 100 g of push. The range is wide because Philips does not publish the motor's torque. It is the biggest unknown here.</p>
+<h2>Make one</h2>
+<ol><li>Take a worn brush head and cut off the bristle end, leaving about 14 mm of straight neck. The rest keeps the original metal clip, so it still fits the handle.</li>
+<li>Measure the neck with calipers or the printed gauge. Its holes run from 5.0 mm (cut corner) to 8.5 mm in 0.25 mm steps. The STL here fits a 6.5 mm neck, which is a placeholder. For another size, run <code>python cad/build.py --neck YOUR_SIZE</code> (7.8 mm at most).</li>
+<li>Print the head solid, open end down. Glue it on straight with epoxy.</li>
+<li>Wrap a 20 × 48 mm strip of sandpaper around the barrel with thin double-sided tape and tuck both ends into the slot. Stick a 14 mm disc on the tip. Start with P400.</li>
+<li>Press lightly and keep moving. If the buzz dies, you are pushing too hard. PLA softens with heat, so sand in short bursts.</li></ol>
+<p><strong>Safety:</strong> wear a dust mask and eye protection, and never put a converted head or a dusty handle back in your mouth. This may void the handle's warranty.</p>
+<h2>Where the numbers come from</h2>
+<ul><li>262.5 Hz: laser measurement, <a href="https://pubmed.ncbi.nlm.nih.gov/15575438/">Lea et al. 2004</a></li>
+<li>11° swing: <a href="https://patents.google.com/patent/US7067945B2/en">US7067945B2</a></li>
+<li>256.5 Hz resonance, 259 Hz drive: <a href="https://patents.google.com/patent/EP1696818B1/en">EP1696818B1</a></li>
+<li>Resonance sharpness (Q) 25 in air, about 4 loaded: <a href="https://patents.google.com/patent/US5189751A/en">US5189751A</a></li>
+<li>Moving inertia 250 to 500 g·mm²: <a href="https://patents.google.com/patent/US8695143B2/en">US8695143B2</a>, a different Philips drive</li>
+<li>Assumed: sandpaper friction 0.6, contact stiffness, handle mass, and the motor's torque reserve</li></ul>
+<p class="s">Unofficial project, not affiliated with or endorsed by Philips. Sonicare and OneBlade are trademarks of Philips.</p></main></html>

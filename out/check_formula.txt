@@ -1,0 +1,2 @@
+weak-drive stall force, barrel: sim 0.85 N, formula 0.93 N; torque caps weak 5.2 mNm
+strong-drive stall force, barrel: sim 5.25 N, formula 5.23 N; cap 29.2 mNm
