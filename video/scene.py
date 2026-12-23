@@ -2,7 +2,7 @@
 import bpy, sys, math, pathlib
 root = pathlib.Path(__file__).resolve().parents[1]
 shot, *fr = sys.argv[sys.argv.index("--") + 1:]
-FPS = 30; LEN = dict(hook=96, flat=165, round=135, build=190)[shot]
+FPS = 30; LEN = dict(hook=96, flat=165, round=135, build=190, hero=1)[shot]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene; C = bpy.context.collection
 
@@ -128,6 +128,18 @@ elif shot in ("flat", "round"):
             if shot == "flat": key(g, "location", f, ((7 * (-1, 1)[i] + 11.3 * math.sin(th)) / 10, -1.6, .015))
         t = f / LEN; key(cam, "location", f, (.5 + 1.1 * t, -11.2 + .5 * t, 1.5 + .7 * t))
     tgt.location = (0, -1.6, .75 if shot == "flat" else 1.25); cam.data.lens = 56 if shot == "flat" else 48
+elif shot == "hero":      # exploded still for the page, transparent background
+    outer.rotation_euler = (0, math.pi / 2, 0); outer.location = (-4.4, 0, 0); inner.rotation_euler = (0, 0, math.radians(-125)); handle(outer, inner)
+    head = empty(inner); head.location = (0, 0, 2.5); stl("cone_head", TEAL, head)
+    s, d = paper(inner); s.location = (0, 0, 5.35); d.location = (0, 0, 6.5)
+    for o in list(C.objects):
+        if o.type == "LIGHT": bpy.data.objects.remove(o)
+    area((-2, -3, 12), 9, 1500); area((9, -8, 4), 5, 420); area((-2, 9, 7), 6, 600)
+    for o in [o for o in C.objects if o.type == "LIGHT"][1:]: o.data.use_shadow = False; o.visible_shadow = False
+    w.node_tree.links.remove(w.node_tree.nodes["Background"].inputs[0].links[0]); w.node_tree.nodes["Background"].inputs[0].default_value = (.75, .8, .82, 1)
+    for o in C.objects:
+        if o.type == "MESH" and o.data.materials and o.data.materials[0] == FLOOR: o.is_shadow_catcher = True; o.location = (0, 0, -2.6)
+    cam.location = (9.5, -17.5, 5.5); tgt.location = (-.2, 0, -.5); cam.data.lens = 50
 else:
     outer.location = (0, 0, 6.5); handle(outer, inner)
     head = empty(inner); h0 = stl("cone_head", TEAL, head); s, d = paper(head)
@@ -158,7 +170,11 @@ S.render.resolution_x, S.render.resolution_y = 1080, 1920; S.render.fps = FPS
 S.view_settings.view_transform = "AgX"; S.render.use_motion_blur = False
 S.render.image_settings.file_format = "JPEG"; S.render.image_settings.quality = 94
 d_ = root / "out/frames" / shot; d_.mkdir(parents=True, exist_ok=True); S.render.filepath = str(d_ / "####")
-if fr == ["all"]:
+if shot == "hero":
+    S.render.film_transparent = True; S.render.resolution_x, S.render.resolution_y = 2400, 1000; S.cycles.samples = 200; S.view_settings.view_transform = "Standard"
+    S.render.image_settings.file_format = "PNG"; S.render.image_settings.color_mode = "RGBA"; S.view_settings.exposure = -.5
+    S.render.filepath = str(root / "out/hero.png"); bpy.ops.render.render(write_still=True)
+elif fr == ["all"]:
     S.frame_start, S.frame_end = 0, LEN - 1; bpy.ops.render.render(animation=True)
 else:
     for f in map(int, fr):

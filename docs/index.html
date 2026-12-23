@@ -1,28 +1,70 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sonicare sanding head</title>
+<meta name="description" content="A 3D-printed sanding head for a Philips Sonicare toothbrush.">
 <meta property="og:title" content="Sonicare sanding head">
 <meta property="og:description" content="A 3D-printed sanding head for a Philips Sonicare toothbrush.">
-<meta property="og:image" content="https://lpslv.github.io/toothbrush-sander/poster.jpg">
+<meta property="og:image" content="https://lpslv.github.io/toothbrush-sander/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 2h6l3 12H2z' fill='%23006b66'/></svg>">
 <style>
-:root{color-scheme:light dark}
-body{max-width:34rem;margin:3rem auto;padding:0 1rem;font:1rem/1.5 system-ui,sans-serif}
-h1{font-size:1.5rem;margin:0 0 .5rem}
-video{display:block;width:18rem;max-width:100%;margin:1.5rem 0}
-li{margin:.3rem 0}
+@font-face{font-family:Schibsted;src:url(font.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--bg:#e4e8e8;--ink:#12191a;--soft:#4a5658;--line:#c3cbcc;--teal:#00605b}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.5 Schibsted,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:72rem;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem)}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+.intro{display:grid;grid-template-columns:3fr 2fr;gap:2rem 4rem;align-items:end;padding-top:clamp(2.5rem,7vw,5.5rem)}
+h1{font-size:clamp(2.75rem,7.2vw,5.5rem);line-height:.98;letter-spacing:-.035em;font-weight:600;text-wrap:balance}
+.intro p{color:var(--soft);max-width:26rem}
+.btn{display:inline-block;margin-top:1.25rem;background:var(--teal);color:#fff;font-weight:600;text-decoration:none;padding:.8rem 1.3rem;border-radius:.3rem}
+.btn:hover{background:#004b47}
+.stage{overflow:hidden}
+.hero{display:block;width:100%;max-width:110rem;height:auto;margin:clamp(1rem,2vw,2rem) auto 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem 3rem;padding-top:0;padding-bottom:clamp(3.5rem,8vw,7rem)}
+h2{font-size:1.375rem;line-height:1.25;letter-spacing:-.015em;font-weight:600;margin-bottom:.4rem}
+.steps p{color:var(--soft)}
+.steps p a{color:var(--ink)}
+.more{display:grid;grid-template-columns:minmax(0,20rem) minmax(0,1fr);gap:3rem clamp(2.5rem,8vw,7rem);align-items:center;padding-bottom:clamp(3.5rem,8vw,6rem)}
+video{display:block;width:100%;aspect-ratio:9/16;border-radius:.5rem;background:#0d1117}
+.more h2{font-size:clamp(1.75rem,3.6vw,2.5rem);line-height:1.1;letter-spacing:-.025em;max-width:16ch;margin-bottom:1rem}
+.more p{color:var(--soft);max-width:34rem}
+dl{margin-top:2rem;border-bottom:1px solid var(--line)}
+dl div{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding:.7rem 0;border-top:1px solid var(--line)}
+dt{color:var(--soft)}dd{margin:0}
+footer{border-top:1px solid var(--line);padding:1.5rem 0 3rem;color:var(--soft);font-size:.9375rem;display:flex;flex-wrap:wrap;gap:.5rem 2rem}
+@media(max-width:48rem){.intro,.steps,.more{grid-template-columns:minmax(0,1fr)}.steps{gap:1.75rem}video{max-width:20rem}.hero{width:150%;max-width:none;margin-left:-34%}dl div{grid-template-columns:7rem 1fr}}
 </style>
-<h1>Sonicare sanding head</h1>
-<p>A printed cone that turns a Philips Sonicare into a small sander for 3D prints. Not tested on a real toothbrush yet.</p>
-<p><a href="sanding_head.stl" download>Download STL</a></p>
+</head>
+<body>
+<main>
+<div class="wrap intro">
+<h1>Sanding head for a Sonicare</h1>
+<div><p>One printed part that turns the toothbrush into a small sander for 3D prints. It works in simulation, but has not been tried on a real toothbrush yet.</p>
+<a class="btn" href="sanding_head.stl" download>Download STL</a></div>
+</div>
+<div class="stage"><img class="hero" src="hero.webp" width="2400" height="1000" alt="Exploded view: toothbrush handle with its metal shaft, the printed cone, a sandpaper sleeve and a sandpaper disc"></div>
+<div class="wrap steps">
+<div><h2>Print</h2><p>Solid, wide end down, no supports. PETG takes the heat better than PLA.</p></div>
+<div><h2>Wrap</h2><p>Cut P400 sandpaper with the <a href="paper_template.svg" download>template</a>. Tape it on and tuck the ends into the slot.</p></div>
+<div><h2>Push on</h2><p>It should not rock on the shaft. If it does, shrink holes by 0.05 mm in your slicer and reprint.</p></div>
+</div>
+<div class="wrap more">
 <video src="toothbrush-sander.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
-<ol>
-<li>Print it solid, wide end down, no supports.</li>
-<li>Cut P400 sandpaper with the <a href="paper_template.svg" download>template</a> and tape it on, ends in the slot.</li>
-<li>Push it onto the metal shaft. If it rocks, shrink holes by 0.05 mm in your slicer and reprint.</li>
-<li>Press lightly. Wear a dust mask.</li>
-</ol>
-<p>Fits a 3.0 × 2.2 mm shaft, the size used for click-on brush heads in <a href="https://makerworld.com/en/models/507884-philips-sonicare-handle">mirabatek's model</a>. Idea from <a href="https://x.com/Co_ben_/status/2135665953463738393">@Co_ben_</a>.</p>
-<p><a href="https://github.com/LPSlv/toothbrush-sander">Source and simulation</a>. Not affiliated with Philips.</p>
+<div><h2>Why it is a cone</h2>
+<p>A Sonicare shaft twists instead of sliding. A flat pad would rock on its edges, but a cone stays in contact. The taper keeps the handle clear of your print.</p>
+<dl>
+<div><dt>Fits</dt><dd>3.0 × 2.2 mm shaft, as copied in <a href="https://makerworld.com/en/models/507884-philips-sonicare-handle">mirabatek’s model</a> for click-on heads</dd></div>
+<div><dt>Size</dt><dd>18.6 mm wide, 20 mm long, 4 g</dd></div>
+<div><dt>Pressure</dt><dd>Light. It stalls between 80 and 500 g, depending on the handle</dd></div>
+<div><dt>Safety</dt><dd>Wear a dust mask</dd></div>
+</dl></div>
+</div>
+</main>
+<div class="wrap"><footer><a href="https://github.com/LPSlv/toothbrush-sander">Source and simulation</a><span>Idea from <a href="https://x.com/Co_ben_/status/2135665953463738393">@Co_ben_</a></span><span>Not affiliated with Philips</span></footer></div>
+</body>
 </html>
