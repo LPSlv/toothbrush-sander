@@ -1,0 +1,6 @@
+cone  weak   still moving at 0.8 N, stalled at 1.0 N
+cone  strong still moving at 5.0 N, stalled at 6.0 N
+disc  weak   still moving at 1.7 N, stalled at 2.0 N
+disc  strong still moving at 10.0 N, stalled at 12.0 N
+flat  weak   still moving at 0.35 N, stalled at 0.5 N
+flat  strong still moving at 3.0 N, stalled at 3.5 N

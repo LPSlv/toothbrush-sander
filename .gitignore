@@ -1,6 +1,8 @@
 .venv/
 ref/
+node_modules/
 out/*
 !out/results.json
 !out/check_*.txt
+!out/opt_*.txt
 __pycache__/

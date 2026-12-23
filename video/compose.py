@@ -26,43 +26,44 @@ for y in range(H): sd.line((0, y, W, y), fill=(6, 9, 14, int(max(190 * max(0, 1 
 def shot(name, i):
     im = Image.open(root / f"out/frames/{name}/{i:04d}.jpg").convert("RGB"); im.paste(shade, (0, 0), shade); return im
 def hook(i):
-    im = shot("hook", i); text(im, 230, "Can a toothbrush\nsand 3D prints?", 104, w=800)
-    text(im, 1540, "Philips Sonicare + a printed head", 50, INK2, ease((i - 15) / 10), 500); return im
+    src = Image.open(root / f"out/frames/hook/{i:04d}.jpg").convert("RGB"); im = Image.new("RGB", (W, H)); im.paste(src, (0, 230))
+    im.paste(src.crop((0, 0, W, 1)).resize((W, 230)), (0, 0)); im.paste(shade, (0, 0), shade); text(im, 130, "Can a toothbrush\nsand 3D prints?", 104, w=800)
+    text(im, 1660, "Philips Sonicare + one printed part", 50, INK2, ease((i - 15) / 10), 500); return im
 def flat(i):
     im = shot("flat", i); text(im, 125, "A flat pad?", 104, w=800)
     text(im, 262, "The shaft twists, so the pad rocks\nfrom edge to edge.", 52, INK2, ease((i - 12) / 10), 500)
     text(im, 1440, "Strong motor: it hammers.\nWeak motor: it stalls.", 60, a=ease((i - 60) / 10))
     text(im, 1650, "True 11° swing, slowed about 130 times", 38, INK2, 1, 500); return im
 def rnd(i):
-    im = shot("round", i); text(im, 125, "Make it round.", 104, w=800)
+    im = shot("round", i); text(im, 125, "Make it a cone.", 104, w=800)
     text(im, 262, "Centred on the shaft, it slides\nand never lifts off.", 52, INK2, ease((i - 12) / 10), 500)
-    text(im, 1440, "Barrel for curves.\nTip disc for flat spots.", 60, a=ease((i - 50) / 10))
+    text(im, 1440, "Side for faces and curves.\nTip for tight spots.", 60, a=ease((i - 50) / 10))
     text(im, 1650, "True 11° swing, slowed about 130 times", 38, INK2, 1, 500); return im
 def chart(i):
     im = Image.new("RGB", (W, H), BG); d = ImageDraw.Draw(im); x0, x1 = 100, 860
     text(im, 260, "Time touching the print", 76, w=800); text(im, 365, "Simulated, 1 N push, strong motor", 44, INK2, 1, 500)
     for v in (0, 50, 100):
         x = x0 + (x1 - x0) * v / 100; d.line((x, 500, x, 1080), fill=GRID, width=2); text(im, 1100, f"{v}%", 36, INK2, 1, 500, x)
-    for k, (n, h) in enumerate((("Flat pad", "flat"), ("Round barrel", "barrel"), ("Tip disc", "disc"))):
+    for k, (n, h) in enumerate((("Flat pad", "flat"), ("Printed cone", "cone"), ("Tip disc", "disc"))):
         y = 540 + 185 * k; v = g(h); e = ease((i - 8 - 6 * k) / 28); x = x0 + (x1 - x0) * v * e
         text(im, y, n, 46, w=600, x=x0 + 8, anchor="la")
         if x > x0 + 10: d.rounded_rectangle((x0, y + 64, x, y + 106), 8, fill=BLUE); d.rectangle((x0, y + 64, x0 + 9, y + 106), fill=BLUE)
         text(im, y + 60, f"{100 * v * e:.0f}%", 46, x=x + 18, anchor="la")
     a = ease((i - 50) / 12)
     text(im, 1270, "Press lightly", 76, a=a, w=800)
-    text(im, 1375, "The barrel stalls somewhere between\n90 g and 500 g of push, depending\non how strong your handle is.", 48, INK2, a, 500); return im
+    text(im, 1375, "The cone stalls somewhere between\n80 g and 500 g of push, depending\non how strong your handle is.", 48, INK2, a, 500); return im
 def build(i):
-    src = shot("build", i); im = Image.new("RGB", (W, H)); im.paste(src.crop((0, 0, W, 1)).resize((W, 160)), (0, 0)); im.paste(src, (0, 160))
-    text(im, 130, "How to make it", 88, w=800); ImageDraw.Draw(im).rounded_rectangle((50, 1520, W - 50, 1650), 28, fill=BG)
-    st = [(0, "1. Cut the end off a worn brush head"), (56, "2. Glue the printed head on the neck"), (96, "3. Stick on P400 sandpaper"), (138, "Buzz.")]
-    f0, s = [t for t in st if i >= t[0]][-1]; text(im, 1555, s, 50, a=ease((i - f0) / 8)); return im
+    im = shot("build", i); text(im, 130, "All printed", 104, w=800)
+    ImageDraw.Draw(im).rounded_rectangle((50, 1520, W - 50, 1650), 28, fill=BG)
+    st = [(0, "1. Measure the metal shaft"), (50, "2. Print the head in one piece"), (104, "3. Push it on. No glue."), (127, "4. Stick on P400 sandpaper"), (158, "Buzz.")]
+    f0, s = [t for t in st if i >= t[0]][-1]; text(im, 1552, s, 56, a=ease((i - f0) / 8)); return im
 def end(i):
     im = Image.new("RGB", (W, H), BG); text(im, 470, "Would it work?", 104, w=800)
     text(im, 640, "For light finishing,\nthe simulation says yes.", 64, a=ease((i - 8) / 10), w=600)
     text(im, 860, "Not printed or tested yet.\nBe the first?", 52, INK2, ease((i - 22) / 10), 500)
     text(im, 1130, "Files + simulation", 52, a=ease((i - 34) / 10)); text(im, 1210, URL, 50, a=ease((i - 34) / 10), w=700)
     text(im, 1510, "Inspired by @Co_ben_'s OneBlade sander\nUnofficial. Not affiliated with Philips.", 36, INK2, 1, 500); return im
-seq = [(hook, 96), (flat, 165), (rnd, 135), (chart, 120), (build, 165), (end, 105)]
+seq = [(hook, 96), (flat, 165), (rnd, 135), (chart, 120), (build, 190), (end, 105)]
 idx = [(fn, i) for fn, n in seq for i in range(n)]
 def frame(k): fn, i = idx[k]; return fn(i)
 if __name__ == "__main__":

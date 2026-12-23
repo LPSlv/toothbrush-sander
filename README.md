@@ -5,13 +5,18 @@ A 3D-printed sanding head for a Philips Sonicare, designed around the way it mov
 
 Page, video and build steps: https://lpslv.github.io/toothbrush-sander/
 
-A Sonicare shaft twists about its own axis (about 11° in total, near 260 Hz). A flat pad beside the shaft rocks
-onto its edges, so this head is a round barrel centred on the shaft, with a disc on the tip.
+One printed part pushes onto the metal shaft: no glue, no old brush head. The page builds an STL from your own shaft
+measurements, because Philips does not publish the size.
 
+A Sonicare shaft twists about its own axis (about 11° in total, near 260 Hz). A flat pad beside the shaft rocks onto
+its edges, so this head is a cone centred on the shaft. Its 10° taper clears the handle, and its inertia is close to the
+estimated inertia of an original brush head, to keep the handle near resonance.
+
+    npm install && node cad/build.mjs --d 4 --af 3.4 --len 18   # your shaft: diameter, across the flat, length
     pip install -r requirements.txt
-    python cad/build.py --neck 6.5       # STL and STEP; measure your own cut brush neck first
     python sim/simulate.py               # results table, out/results.json
-    python sim/checks.py formula         # also: step, assume
+    python sim/optimise.py 155           # shape sweep for one stock-head inertia (g mm2)
+    python sim/checks.py formula         # also: step, assume, stall
 
 `video/` holds the Blender scene and the caption script. Sourced and assumed inputs are listed at the top of
 `sim/simulate.py`. The largest unknown is the motor's torque, so results are given for a weak and a strong handle.
