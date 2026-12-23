@@ -1,48 +1,28 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Toothbrush sander</title>
-<meta name="description" content="A 3D-printed sanding head for a Philips Sonicare toothbrush, designed around the way it moves.">
-<meta property="og:title" content="Can a toothbrush sand 3D prints?"><meta property="og:description" content="A sanding head for a Sonicare, simulated. Files included."><meta property="og:image" content="https://lpslv.github.io/toothbrush-sander/poster.jpg"><meta name="twitter:card" content="summary_large_image">
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sonicare sanding head</title>
+<meta property="og:title" content="Sonicare sanding head">
+<meta property="og:description" content="A 3D-printed sanding head for a Philips Sonicare toothbrush.">
+<meta property="og:image" content="https://lpslv.github.io/toothbrush-sander/poster.jpg">
 <style>
-:root{color-scheme:light dark;--bg:#fff;--ink:#191919;--ink2:#5c5c5c;--line:#ddd;--link:#1b64be}
-@media(prefers-color-scheme:dark){:root{--bg:#10151d;--ink:#efefef;--ink2:#a9b0bb;--line:#38404c;--link:#6aabf1}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
-main{max-width:980px;margin:auto;padding:40px 16px 64px}h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;margin:0 0 16px}h2{margin:44px 0 10px}
-.top{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:40px;align-items:center}video{width:100%;border-radius:12px;display:block}
-@media(max-width:720px){.top{grid-template-columns:minmax(0,1fr)}}
-a{color:var(--link)}.s{color:var(--ink2)}
-.t{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}li{margin:6px 0}.btn{display:inline-block;background:#1b64be;color:#fff;font-weight:600;padding:12px 18px;border-radius:8px;text-decoration:none}
-</style><main>
-<div class="top"><video src="toothbrush-sander.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
-<div><h1>Can a toothbrush sand 3D prints?</h1>
-<p>In simulation, yes, for light finishing. This is a one-piece printed sanding head that pushes straight onto the metal shaft of a Philips Sonicare. No glue and no old brush head. <strong>It has not been printed or tested on a real toothbrush yet.</strong></p>
-<p><a class="btn" href="sanding_head.stl" download>Download the sanding head (STL)</a></p>
-<p class="s">Made for a shaft 3.0 mm wide and 2.2 mm thick. That size comes from <a href="https://makerworld.com/en/models/507884-philips-sonicare-handle">mirabatek's printed copy of the shaft</a>, which holds click-on brush heads such as the C3. It has not been checked against a metal shaft.</p>
-</div></div>
-<h2>Built for the way it moves</h2>
-<p>A Sonicare shaft twists back and forth about its own long axis, roughly 11° in total, about 260 times a second.</p>
-<ul><li><strong>Round and centred.</strong> A flat pad beside the shaft rocks onto its edges. A cone centred on the shaft only slides.</li>
-<li><strong>10° taper.</strong> Two measured Sonicare handles taper at about 10°. The cone matches that, so it can lie flat on your print while the handle stays clear. A handle with a wider, blunter shoulder may still touch, so work near an edge with those. Pressing also pushes the head onto the shaft.</li>
-<li><strong>Weight tuned to the handle.</strong> The handle only swings fully near its resonance. The head is shaped to have about the same rotational inertia as our estimate for an original brush head (141 against 155 g·mm²).</li></ul>
-<div class="t"><table><tr><th>Head</th><th>Time touching the print<br><span class="s">1 N push, strong motor</span></th><th>Push that stalls it<br><span class="s">weak to strong motor</span></th></tr>
-<tr><td>Flat pad</td><td>49%</td><td>about 0.4 to 3.5 N</td></tr><tr><td>Printed cone</td><td>100%</td><td>about 0.8 to 5 N</td></tr><tr><td>Tip disc</td><td>100%</td><td>about 1.7 to 10 N</td></tr></table></div>
-<p>1 N is about 100 g of push. The range is wide because Philips does not publish the motor's torque. It is the biggest unknown here.</p>
-<h2>Make one</h2>
-<ol><li>Print the head solid, wide end down, without supports. PETG handles the heat better than PLA.</li>
-<li>Push it onto the shaft the right way round: looking at the tip with the paper slot at 3 o'clock, the cut side of the shaft faces 12 o'clock. Thin ribs in the hole crush to grip the flats. <strong>It must not rock at all.</strong> The shaft only swings ±5.5°, and a hole that prints 0.3 mm too thick would let the head rock just as far and barely sand. If it rocks, make holes 0.05 mm smaller in your slicer (often called X-Y hole compensation) and print again.</li>
-<li>Print the <a href="paper_template.svg" download>paper template</a> at 100% scale and cut the shape from sandpaper. Start with P400.</li>
-<li>Fix the paper with thin double-sided tape, tuck both ends into the slot, and stick the round piece on the tip.</li>
-<li>Press lightly and keep moving. If the buzz dies, you are pushing too hard. Prints soften with heat, so sand in short bursts.</li></ol>
-<p><strong>Safety:</strong> wear a dust mask and eye protection. Do not use the handle for brushing again without cleaning it well. This may void its warranty.</p>
-<h2>Earlier work</h2>
-<p>This is not the first Sonicare sander. This <a href="https://makerworld.com/en/models/2313121-philips-oral-b-electric-toothbrush-sander-mod">Philips and Oral-B sander mod</a> on MakerWorld also uses a round drum, and its photos show it mounted. Its designer says it works better on Oral-B than on Philips, and that a tight fit can take a few prints.</p>
-<h2>Where the numbers come from</h2>
-<ul><li>Shaft shape: measured from <a href="https://makerworld.com/en/models/507884-philips-sonicare-handle">Philips Sonicare Handle</a> by mirabatek. Dimensions only, none of its files are used here</li>
-<li>262.5 Hz: laser measurement, <a href="https://pubmed.ncbi.nlm.nih.gov/15575438/">Lea et al. 2004</a></li>
-<li>11° swing: <a href="https://patents.google.com/patent/US7067945B2/en">US7067945B2</a></li>
-<li>256.5 Hz resonance, 259 Hz drive: <a href="https://patents.google.com/patent/EP1696818B1/en">EP1696818B1</a></li>
-<li>Resonance sharpness (Q) 25 in air, about 4 loaded: <a href="https://patents.google.com/patent/US5189751A/en">US5189751A</a></li>
-<li>Handle taper: two <a href="https://github.com/mwuerms/3ddesigns/blob/master/54_toothbruchholder/tbholder.scad">handles measured for a holder</a> by mwuerms</li>
-<li>Moving inertia 250 to 500 g·mm²: <a href="https://patents.google.com/patent/US8695143B2/en">US8695143B2</a>, a different Philips drive</li>
-<li>Assumed: sandpaper friction 0.6, contact stiffness, handle mass, inertia of the original brush head, and the motor's torque reserve</li></ul>
-<p class="s">Unofficial project, not affiliated with or endorsed by Philips. Sonicare and OneBlade are trademarks of Philips. <a href="https://github.com/LPSlv/toothbrush-sander">Source and simulation</a>. Inspired by <a href="https://x.com/Co_ben_/status/2135665953463738393">@Co_ben_'s OneBlade sander</a>.</p></main>
+:root{color-scheme:light dark}
+body{max-width:34rem;margin:3rem auto;padding:0 1rem;font:1rem/1.5 system-ui,sans-serif}
+h1{font-size:1.5rem;margin:0 0 .5rem}
+video{display:block;width:18rem;max-width:100%;margin:1.5rem 0}
+li{margin:.3rem 0}
+</style>
+<h1>Sonicare sanding head</h1>
+<p>A printed cone that turns a Philips Sonicare into a small sander for 3D prints. Not tested on a real toothbrush yet.</p>
+<p><a href="sanding_head.stl" download>Download STL</a></p>
+<video src="toothbrush-sander.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+<ol>
+<li>Print it solid, wide end down, no supports.</li>
+<li>Cut P400 sandpaper with the <a href="paper_template.svg" download>template</a> and tape it on, ends in the slot.</li>
+<li>Push it onto the metal shaft. If it rocks, shrink holes by 0.05 mm in your slicer and reprint.</li>
+<li>Press lightly. Wear a dust mask.</li>
+</ol>
+<p>Fits a 3.0 × 2.2 mm shaft, the size used for click-on brush heads in <a href="https://makerworld.com/en/models/507884-philips-sonicare-handle">mirabatek's model</a>. Idea from <a href="https://x.com/Co_ben_/status/2135665953463738393">@Co_ben_</a>.</p>
+<p><a href="https://github.com/LPSlv/toothbrush-sander">Source and simulation</a>. Not affiliated with Philips.</p>
 </html>
